@@ -85,8 +85,10 @@ if (!car) {
       await mountViewer(host, c);
       host.classList.add("viewer-live");
     } catch {
-      host.classList.add("thumb-fallback");
-      host.textContent = name;
+      const img = document.createElement("img");
+      img.src = `thumbs/${c.asset}.webp`;
+      img.alt = `${name}, фото автомобиля`;
+      host.replaceChildren(img);
     }
   });
   viewerIO.observe(host);
@@ -98,7 +100,7 @@ if (!car) {
     .map(
       (x) => `<li class="car-card">
   <a class="car-card-link" href="car.html?id=${x.id}">
-    <div class="thumb" data-thumb="${x.id}"></div>
+    <div class="thumb"><img src="thumbs/${x.asset}.webp" alt="${carName(x)} ${x.year}, фото автомобиля" width="560" height="360" loading="lazy" decoding="async"></div>
     <div class="car-card-body">
       <h3>${carName(x)}</h3>
       <p class="car-meta">${x.year} · ${GEARBOX_NAME[x.gearbox]}</p>
@@ -109,8 +111,6 @@ if (!car) {
 </li>`,
     )
     .join("");
-  const { scanThumbs } = await import("./common");
-  scanThumbs();
 
   document.getElementById("similar-section")!.hidden = false;
 }

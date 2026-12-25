@@ -1,5 +1,4 @@
 import { CARS, GEARBOX_NAME, carName, formatPrice, type Category } from "./data/cars";
-import { scanThumbs } from "./common";
 
 const list = document.getElementById("car-list") as HTMLUListElement;
 const countEl = document.getElementById("result-count") as HTMLSpanElement;
@@ -21,7 +20,7 @@ function cardHTML(id: string): string {
   const c = CARS.find((x) => x.id === id)!;
   return `<li class="car-card">
   <a class="car-card-link" href="car.html?id=${c.id}">
-    <div class="thumb" data-thumb="${c.id}"></div>
+    <div class="thumb"><img src="thumbs/${c.asset}.webp" alt="${carName(c)} ${c.year}, фото автомобиля" width="560" height="360" loading="lazy" decoding="async"></div>
     <div class="car-card-body">
       <h3>${carName(c)}</h3>
       <p class="car-meta">${c.year} · ${GEARBOX_NAME[c.gearbox]} · ${c.seats} мест</p>
@@ -60,8 +59,6 @@ function apply(): void {
   url.search = "";
   if (cat) url.searchParams.set("cat", cat);
   history.replaceState(null, "", url);
-
-  scanThumbs();
 }
 
 form.addEventListener("change", apply);
