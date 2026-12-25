@@ -59,7 +59,9 @@ export async function createCarScene(width: number, height: number): Promise<Car
   const { THREE, loadCar } = await getShared();
   const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  // preserveDrawingBuffer is not needed: thumbnails read pixels via a render
+  // target, the viewer canvas is composited by the browser directly.
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setSize(width, height);
   renderer.setPixelRatio(1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
