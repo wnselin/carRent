@@ -1,25 +1,20 @@
 import type { Car } from "../data/cars";
-import { buildCar, addStudioLights, groundDisc } from "./car-model";
+import { getCarScene, studioScene } from "./scene";
 
 export async function mountViewer(host: HTMLElement, c: Car): Promise<void> {
-  const THREE = await import("three");
-  const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const cs = await getCarScene();
+  const { THREE, renderer } = cs;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
   host.replaceChildren(renderer.domElement);
   renderer.domElement.setAttribute("role", "img");
   renderer.domElement.setAttribute("aria-label", `3D-модель ${c.brand} ${c.model}, вращается перетаскиванием`);
 
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x241d16);
-  addStudioLights(scene, THREE, renderer, RoomEnvironment);
-  scene.add(groundDisc());
-  const car = buildCar(c);
+  const scene = studioScene(cs);
+  const car = await cs.loadCar(c.asset);
   scene.add(car);
 
-  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-  cam.position.set(5.8, 2.5, 6);
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  cam.position.set(6.2, 2.6, 6.2);
   cam.lookAt(0, 0.7, 0);
 
   function resize(): void {
@@ -32,7 +27,7 @@ export async function mountViewer(host: HTMLElement, c: Car): Promise<void> {
   resize();
   new ResizeObserver(resize).observe(host);
 
-  let angle = 0.6;
+  let angle = 0;
   let velocity = 0;
   let dragging = false;
   let lastX = 0;

@@ -165,7 +165,7 @@ const businessLd = {
   name: "carent",
   description: "Прокат автомобилей в Сочи: 90 автомобилей от эконома до люкса, суточная и месячная аренда, подача в аэропорт Адлер.",
   url: SITE + "/",
-  telephone: "+78005553535",
+  telephone: "+70000000000",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Сочи",
@@ -451,7 +451,7 @@ const carBody = `${header("catalog")}
     <div class="car-layout">
       <div>
         <div class="viewer" id="viewer">Загружаем 3D-модель</div>
-        <p class="viewer-hint">Модель стилизована. Вращайте перетаскиванием, цвет и комплектация уточняйте при бронировании.</p>
+        <p class="viewer-hint">Модель показывает класс автомобиля, а не точную комплектацию. Вращайте перетаскиванием; цвет уточняйте при бронировании.</p>
         <section class="section" style="padding:28px 0 0">
           <h2>Характеристики</h2>
           <table class="spec-table">

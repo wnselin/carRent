@@ -35,8 +35,12 @@ async function fillThumb(host: HTMLElement): Promise<void> {
   const id = host.dataset.thumb;
   if (!id) return;
   try {
-    const { renderCarThumb, findCar } = await import("./three/thumb");
-    const car = findCar(id);
+    const [{ renderCarThumb }, { findCar }, { CARS }] = await Promise.all([
+      import("./three/thumb"),
+      import("./three/scene"),
+      import("./data/cars"),
+    ]);
+    const car = findCar(CARS, id);
     if (!car) return;
     const url = await renderCarThumb(car);
     const img = document.createElement("img");
