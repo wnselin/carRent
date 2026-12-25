@@ -1,0 +1,72 @@
+<!doctype html>
+<html><body style="margin:0">
+<script type="importmap">{"imports":{"three":"/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "/loaders/GLTFLoader.js";
+import { DRACOLoader } from "/loaders/DRACOLoader.js";
+import { RoomEnvironment } from "/environments/RoomEnvironment.js";
+
+const W = 560, H = 360;
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const draco = new DRACOLoader();
+draco.setDecoderPath("/draco/");
+const loader = new GLTFLoader();
+loader.setDRACOLoader(draco);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+pmrem.dispose();
+
+const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4 });
+rt.texture.colorSpace = THREE.SRGBColorSpace;
+const out = document.createElement("canvas");
+out.width = W; out.height = H;
+const ctx = out.getContext("2d");
+
+window.renderAsset = (asset) => new Promise((resolve, reject) => {
+  loader.load(`/models/${asset}.glb`, (gltf) => {
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x241d16);
+    scene.environment = env;
+    const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(4, 6, 5); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffd9a0, 0.35); fill.position.set(-5, 3, -4); scene.add(fill);
+
+    const obj = gltf.scene;
+    const box = new THREE.Box3().setFromObject(obj);
+    const size = box.getSize(new THREE.Vector3());
+    const scale = 4.8 / Math.max(size.x, size.z);
+    obj.scale.setScalar(scale);
+    const box2 = new THREE.Box3().setFromObject(obj);
+    const c = box2.getCenter(new THREE.Vector3());
+    obj.position.sub(c);
+    obj.position.y += (box2.max.y - box2.min.y) / 2;
+    scene.add(obj);
+
+    const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+    cam.position.set(6.2, 2.6, 6.2);
+    cam.lookAt(0, 0.7, 0);
+
+    renderer.setRenderTarget(rt);
+    renderer.render(scene, cam);
+    const px = new Uint8Array(W * H * 4);
+    renderer.readRenderTargetPixels(rt, 0, 0, W, H, px);
+    renderer.setRenderTarget(null);
+
+    const img = ctx.createImageData(W, H);
+    const row = W * 4;
+    for (let y = 0; y < H; y++) {
+      const s = (H - 1 - y) * row;
+      img.data.set(px.subarray(s, s + row), y * row);
+    }
+    ctx.putImageData(img, 0, 0);
+    resolve(out.toDataURL("image/webp", 0.85));
+    obj.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); } });
+  }, undefined, reject);
+});
+window.ready = true;
+</script></body></html>

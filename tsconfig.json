@@ -15,5 +15,6 @@
     "noUnusedParameters": true,
     "types": ["bun"]
   },
-  "include": ["src", "scripts"]
+  "include": ["src", "scripts"],
+  "exclude": ["scripts/thumbs"]
 }

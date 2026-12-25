@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "build": "bun run scripts/build.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "thumbs": "bun run scripts/thumbs/generate.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",
