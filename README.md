@@ -9,7 +9,7 @@
 
 **English** | [Русский](README.ru.md) | [Español](README.es.md)
 
-Demo catalog website for **carent**, a car rental service in Sochi, Russia. 90 cars in 9 categories, daily and monthly rates, procedural 3D previews for every listing. All prices, contacts and terms are fictional demo data.
+Demo catalog website for **carent**, a car rental service in Sochi, Russia. 90 cars in 9 categories - including three Mercedes-Maybach flagships (S 580, S 680, GLS 600) - daily and monthly rates, procedural 3D previews for every listing. Dark theme matched to the brand emblem. All prices, contacts and terms are fictional demo data.
 
 Live demo: **https://wnselin.github.io/carRent/**
 
@@ -23,7 +23,7 @@ Live demo: **https://wnselin.github.io/carRent/**
 
 ## 3D without asset downloads
 
-Cars are generated procedurally with Three.js from body-type profiles (sedan, hatchback, SUV, minivan, sport). No GLB files, no textures:
+Cars are generated procedurally with Three.js from body-type profiles (sedan, hatchback, SUV, minivan, sport, cabriolet, wagon) with per-model overrides: proportions, brand grilles (BMW kidneys, Mercedes slats, Lexus spindle, closed EV faces, Li light bars), round Porsche headlights, roof rails, Prado's rear spare, Maybach two-tone paint, open-top cockpits with seats and raked windshields. No GLB files, no textures:
 
 - catalog cards render thumbnails through a single shared WebGL context, cached by body type and color;
 - the car page mounts a live viewer with inertia and idle auto-rotation, paused off-screen and disabled for `prefers-reduced-motion`;
@@ -62,6 +62,10 @@ scripts/build.ts      static site generator
 public/               logo, favicon, fonts
 .github/workflows/    Pages deployment
 ```
+
+## Built with AI tooling
+
+Developed end to end in [OpenCode](https://opencode.ai) with the **Qwen4 Max** model: codebase scaffolding, procedural geometry, copywriting in three languages and CI setup were agent-driven, with a custom `no-ai-slop` skill (in `.opencode/skills/`) enforcing design and copy rules.
 
 ## License
 

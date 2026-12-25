@@ -9,7 +9,7 @@
 
 [English](README.md) | [Русский](README.ru.md) | **Español**
 
-Sitio demo del catálogo de **carent**, un servicio de alquiler de coches en Sochi, Rusia. 90 coches en 9 categorías, tarifas diarias y mensuales, modelos 3D procedurales en cada ficha. Todos los precios, contactos y condiciones son datos ficticios de demostración. El contenido del sitio está en ruso.
+Sitio demo del catálogo de **carent**, un servicio de alquiler de coches en Sochi, Rusia. 90 coches en 9 categorías - incluidos tres buques insignia Mercedes-Maybach (S 580, S 680, GLS 600) - tarifas diarias y mensuales, modelos 3D procedurales en cada ficha. Tema oscuro a juego con el emblema de la marca. Todos los precios, contactos y condiciones son datos ficticios de demostración. El contenido del sitio está en ruso.
 
 Demo en vivo: **https://wnselin.github.io/carRent/**
 
@@ -23,7 +23,7 @@ Demo en vivo: **https://wnselin.github.io/carRent/**
 
 ## 3D sin descargar assets
 
-Los coches se generan proceduralmente con Three.js a partir de perfiles de carrocería (sedán, hatchback, SUV, monovolumen, deportivo). Sin archivos GLB ni texturas:
+Los coches se generan proceduralmente con Three.js a partir de perfiles de carrocería (sedán, hatchback, SUV, monovolumen, deportivo, cabrio, familiar) con ajustes por modelo: proporciones, parrillas de marca (riñones BMW, lamas Mercedes, huso Lexus, frontales cerrados de eléctricos, barra de luz Li), faros redondos Porsche, barras de techo, rueda de repuesto trasera del Prado, pintura bicolor Maybach, habitáculos abiertos con asientos y parabrisas inclinado. Sin archivos GLB ni texturas:
 
 - las tarjetas del catálogo usan miniaturas renderizadas con un único contexto WebGL compartido, con caché por tipo de carrocería y color;
 - la ficha monta un visor en vivo con inercia y rotación automática en reposo, pausado fuera de pantalla y con `prefers-reduced-motion`;
@@ -62,6 +62,10 @@ scripts/build.ts      generador del sitio estático
 public/               logo, favicon, fuentes
 .github/workflows/    despliegue en Pages
 ```
+
+## Herramientas de desarrollo
+
+Desarrollado íntegramente en [OpenCode](https://opencode.ai) con el modelo **Qwen4 Max**: andamiaje del código, geometría procedural, redacción en tres idiomas y configuración de CI fueron trabajo del agente, con un skill propio `no-ai-slop` (en `.opencode/skills/`) que impone reglas de diseño y redacción.
 
 ## Licencia
 

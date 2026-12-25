@@ -9,7 +9,7 @@ export type Category =
   | "luxury"
   | "electric";
 
-export type Body = "sedan" | "hatch" | "suv" | "minivan" | "sport";
+export type Body = "sedan" | "hatch" | "suv" | "minivan" | "sport" | "cabrio" | "wagon";
 
 export interface Car {
   id: string;
@@ -31,11 +31,11 @@ export const CATEGORIES: { id: Category; name: string; hint: string }[] = [
   { id: "hatchback", name: "Хэтчбеки", hint: "от 2 500 ₽/сутки" },
   { id: "comfort", name: "Комфорт", hint: "от 3 500 ₽/сутки" },
   { id: "business", name: "Бизнес", hint: "от 6 000 ₽/сутки" },
-  { id: "suv", name: "Кроссоверы и внедорожники", hint: "от 4 000 ₽/сутки" },
+  { id: "suv", name: "Кроссоверы и внедорожники", hint: "от 3 800 ₽/сутки" },
   { id: "minivan", name: "Минивэны", hint: "от 6 500 ₽/сутки" },
-  { id: "sport", name: "Спорт и кабриолеты", hint: "от 9 000 ₽/сутки" },
-  { id: "luxury", name: "Люкс", hint: "от 12 000 ₽/сутки" },
-  { id: "electric", name: "Электро", hint: "от 5 500 ₽/сутки" },
+  { id: "sport", name: "Спорт и кабриолеты", hint: "от 10 000 ₽/сутки" },
+  { id: "luxury", name: "Люкс", hint: "от 15 000 ₽/сутки" },
+  { id: "electric", name: "Электро", hint: "от 4 500 ₽/сутки" },
 ];
 
 export const CATEGORY_NAME: Record<Category, string> = Object.fromEntries(
@@ -163,13 +163,13 @@ export const CARS: Car[] = [
 
   // Спорт и кабриолеты
   car("mustang-2022", "Ford", "Mustang", 2022, "sport", "sport", "AT", 4, 10000, PALETTE.red),
-  car("mustang-cab-2022", "Ford", "Mustang Cabrio", 2022, "sport", "sport", "AT", 4, 11000, PALETTE.blue),
+  car("mustang-cab-2022", "Ford", "Mustang Cabrio", 2022, "sport", "cabrio", "AT", 4, 11000, PALETTE.blue),
   car("camaro-2021", "Chevrolet", "Camaro", 2021, "sport", "sport", "AT", 4, 10500, PALETTE.sand),
   car("911-2022", "Porsche", "911 Carrera", 2022, "sport", "sport", "Robot", 4, 22000, PALETTE.silver),
-  car("718-2022", "Porsche", "718 Boxster", 2022, "sport", "sport", "Robot", 2, 14000, PALETTE.white),
-  car("z4-2022", "BMW", "Z4", 2022, "sport", "sport", "AT", 2, 12000, PALETTE.blue),
-  car("cclass-cab-2022", "Mercedes-Benz", "C-класс Cabrio", 2022, "sport", "sport", "AT", 4, 11500, PALETTE.silver),
-  car("430i-cab-2022", "BMW", "430i Cabrio", 2022, "sport", "sport", "AT", 4, 11000, PALETTE.white),
+  car("718-2022", "Porsche", "718 Boxster", 2022, "sport", "cabrio", "Robot", 2, 14000, PALETTE.white),
+  car("z4-2022", "BMW", "Z4", 2022, "sport", "cabrio", "AT", 2, 12000, PALETTE.blue),
+  car("cclass-cab-2022", "Mercedes-Benz", "C-класс Cabrio", 2022, "sport", "cabrio", "AT", 4, 11500, PALETTE.silver),
+  car("430i-cab-2022", "BMW", "430i Cabrio", 2022, "sport", "cabrio", "AT", 4, 11000, PALETTE.white),
   car("supra-2022", "Toyota", "GR Supra", 2022, "sport", "sport", "AT", 2, 13000, PALETTE.red),
   car("m4-2023", "BMW", "M4", 2023, "sport", "sport", "AT", 4, 18000, PALETTE.green),
 
@@ -177,18 +177,18 @@ export const CARS: Car[] = [
   car("sclass-2022", "Mercedes-Benz", "S 450", 2022, "luxury", "sedan", "AT", 5, 18000, PALETTE.black),
   car("sclass-2024", "Mercedes-Benz", "S 500", 2024, "luxury", "sedan", "AT", 5, 24000, PALETTE.black),
   car("maybach-2023", "Mercedes-Maybach", "S 580", 2023, "luxury", "sedan", "AT", 4, 30000, PALETTE.black),
+  car("maybach-s680-2024", "Mercedes-Maybach", "S 680", 2024, "luxury", "sedan", "AT", 4, 40000, PALETTE.black),
+  car("maybach-gls600-2023", "Mercedes-Maybach", "GLS 600", 2023, "luxury", "suv", "AT", 5, 35000, PALETTE.black),
   car("7series-2022", "BMW", "740Li", 2022, "luxury", "sedan", "AT", 5, 16000, PALETTE.black),
   car("7series-2024", "BMW", "760i", 2024, "luxury", "sedan", "AT", 5, 22000, PALETTE.grey),
   car("a8-2022", "Audi", "A8 L", 2022, "luxury", "sedan", "AT", 5, 15000, PALETTE.black),
-  car("ls-2022", "Lexus", "LS 500", 2022, "luxury", "sedan", "AT", 5, 14000, PALETTE.white),
-  car("g90-2024", "Genesis", "G90", 2024, "luxury", "sedan", "AT", 5, 15000, PALETTE.black),
   car("panamera-2023", "Porsche", "Panamera", 2023, "luxury", "sedan", "Robot", 4, 17000, PALETTE.silver),
   car("rr-ghost-2022", "Rolls-Royce", "Ghost", 2022, "luxury", "sedan", "AT", 5, 60000, PALETTE.white),
 
   // Электро
   car("model3-2023", "Tesla", "Model 3", 2023, "electric", "sedan", "AT", 5, 7000, PALETTE.white),
   car("modely-2023", "Tesla", "Model Y", 2023, "electric", "suv", "AT", 5, 8000, PALETTE.blue),
-  car("zeekr001-2024", "Zeekr", "001", 2024, "electric", "hatch", "AT", 5, 9000, PALETTE.grey),
+  car("zeekr001-2024", "Zeekr", "001", 2024, "electric", "wagon", "AT", 5, 9000, PALETTE.grey),
   car("zeekr007-2024", "Zeekr", "007", 2024, "electric", "sedan", "AT", 5, 8000, PALETTE.silver),
   car("li-l7-2024", "Li", "L7", 2024, "electric", "suv", "AT", 5, 10000, PALETTE.green),
   car("li-l9-2024", "Li", "L9", 2024, "electric", "suv", "AT", 6, 13000, PALETTE.black),
@@ -206,11 +206,11 @@ export function formatPrice(n: number): string {
   return n.toLocaleString("ru-RU").replace(/\u00a0/g, " ") + " ₽";
 }
 
-export const POPULAR_IDS = ["rio-2023", "creta-2024", "camry-2024", "carnival-2024", "mustang-cab-2022", "zeekr001-2024"];
+export const POPULAR_IDS = ["rio-2023", "creta-2024", "camry-2024", "carnival-2024", "maybach-2023", "mustang-cab-2022"];
 
 export const CONTACTS = {
-  phone: "+7 (862) 225-70-40",
-  phoneHref: "tel:+78622257040",
+  phone: "+7 (800) 555-35-35",
+  phoneHref: "tel:+78005553535",
   address: "Сочи, ул. Навагинская, 9",
   hours: "Ежедневно 08:00-22:00",
   airport: "Выдача в аэропорту Адлер - круглосуточно",

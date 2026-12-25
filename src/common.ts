@@ -32,21 +32,23 @@ export function scanThumbs(): void {
 }
 
 async function fillThumb(host: HTMLElement): Promise<void> {
-  const [body, color, label] = (host.dataset.thumb ?? "").split("|");
-  if (!body || !color) return;
+  const id = host.dataset.thumb;
+  if (!id) return;
   try {
-    const { renderCarThumb } = await import("./three/thumb");
-    const url = await renderCarThumb({ body, color } as import("./data/cars").Car);
+    const { renderCarThumb, findCar } = await import("./three/thumb");
+    const car = findCar(id);
+    if (!car) return;
+    const url = await renderCarThumb(car);
     const img = document.createElement("img");
     img.src = url;
-    img.alt = label ? `3D-модель ${label}` : "3D-модель автомобиля";
+    img.alt = `3D-модель ${car.brand} ${car.model} ${car.year}`;
     img.width = 560;
     img.height = 360;
     host.replaceChildren(img);
     host.classList.add("thumb-ready");
   } catch {
     host.classList.add("thumb-fallback");
-    host.textContent = label ?? "";
+    host.textContent = id;
   }
 }
 

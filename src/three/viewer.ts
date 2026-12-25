@@ -3,6 +3,7 @@ import { buildCar, addStudioLights, groundDisc } from "./car-model";
 
 export async function mountViewer(host: HTMLElement, c: Car): Promise<void> {
   const THREE = await import("three");
+  const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -11,10 +12,10 @@ export async function mountViewer(host: HTMLElement, c: Car): Promise<void> {
   renderer.domElement.setAttribute("aria-label", `3D-модель ${c.brand} ${c.model}, вращается перетаскиванием`);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xf3ede4);
-  addStudioLights(scene);
+  scene.background = new THREE.Color(0x241d16);
+  addStudioLights(scene, THREE, renderer, RoomEnvironment);
   scene.add(groundDisc());
-  const car = buildCar(c.body, c.color);
+  const car = buildCar(c);
   scene.add(car);
 
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);

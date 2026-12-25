@@ -21,7 +21,7 @@ function cardHTML(id: string): string {
   const c = CARS.find((x) => x.id === id)!;
   return `<li class="car-card">
   <a class="car-card-link" href="car.html?id=${c.id}">
-    <div class="thumb" data-thumb="${c.body}|${c.color}|${carName(c)} ${c.year}"></div>
+    <div class="thumb" data-thumb="${c.id}"></div>
     <div class="car-card-body">
       <h3>${carName(c)}</h3>
       <p class="car-meta">${c.year} · ${GEARBOX_NAME[c.gearbox]} · ${c.seats} мест</p>

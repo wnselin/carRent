@@ -86,6 +86,7 @@ function footer(): string {
     <div class="footer-bottom">
       <span>carent, 2026. Демо-проект</span>
       <span>Сочи - Адлер - Красная Поляна</span>
+      <span>by <a href="https://github.com/wnselin" rel="author">wnselin</a></span>
     </div>
   </div>
 </footer>`;
@@ -147,7 +148,7 @@ function carCard(id: string): string {
   const c = CARS.find((x) => x.id === id)!;
   return `<li class="car-card">
   <a class="car-card-link" href="car.html?id=${c.id}">
-    <div class="thumb" data-thumb="${c.body}|${c.color}|${esc(carName(c))} ${c.year}"></div>
+    <div class="thumb" data-thumb="${c.id}"></div>
     <div class="car-card-body">
       <h3>${esc(carName(c))}</h3>
       <p class="car-meta">${c.year} · ${GEARBOX_NAME[c.gearbox]} · ${c.seats} мест</p>
@@ -164,7 +165,7 @@ const businessLd = {
   name: "carent",
   description: "Прокат автомобилей в Сочи: 90 автомобилей от эконома до люкса, суточная и месячная аренда, подача в аэропорт Адлер.",
   url: SITE + "/",
-  telephone: "+78622257040",
+  telephone: "+78005553535",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Сочи",
@@ -190,7 +191,7 @@ const indexBody = `${header("index")}
   <div class="wrap hero-grid">
     <div>
       <h1>Прокат автомобилей в Сочи</h1>
-      <p class="hero-lead">90 автомобилей в наличии: от Lada Granta за 2 300 ₽ до Rolls-Royce Ghost. Суточная и месячная аренда, подача в аэропорт Адлер за 20 минут.</p>
+      <p class="hero-lead">90 автомобилей в наличии: от Lada Granta за 2 300 ₽ до Rolls-Royce Ghost и трёх Maybach. Суточная и месячная аренда, подача в аэропорт Адлер за 20 минут.</p>
       <div class="hero-actions">
         <a class="btn" href="catalog.html">Выбрать автомобиль</a>
         <a class="btn btn-line" href="${CONTACTS.phoneHref}">Позвонить</a>

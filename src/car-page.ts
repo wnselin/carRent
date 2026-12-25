@@ -86,9 +86,7 @@ if (!car) {
       host.classList.add("viewer-live");
     } catch {
       host.classList.add("thumb-fallback");
-      host.dataset.thumb = `${c.body}|${c.color}|${name}`;
-      const { scanThumbs } = await import("./common");
-      scanThumbs();
+      host.textContent = name;
     }
   });
   viewerIO.observe(host);
@@ -100,7 +98,7 @@ if (!car) {
     .map(
       (x) => `<li class="car-card">
   <a class="car-card-link" href="car.html?id=${x.id}">
-    <div class="thumb" data-thumb="${x.body}|${x.color}|${carName(x)} ${x.year}"></div>
+    <div class="thumb" data-thumb="${x.id}"></div>
     <div class="car-card-body">
       <h3>${carName(x)}</h3>
       <p class="car-meta">${x.year} · ${GEARBOX_NAME[x.gearbox]}</p>
