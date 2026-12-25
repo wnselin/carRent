@@ -1,0 +1,68 @@
+# carent - демо-каталог проката авто (Сочи)
+
+[![Deploy](https://github.com/wnselin/carRent/actions/workflows/deploy.yml/badge.svg)](https://github.com/wnselin/carRent/actions/workflows/deploy.yml)
+[![GitHub Pages](https://img.shields.io/badge/демо-GitHub%20Pages-f69d09)](https://wnselin.github.io/carRent/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-процедурное%203D-000000?logo=three.js&logoColor=white)](https://threejs.org/)
+[![Bun](https://img.shields.io/badge/сборка-Bun-fbf0df?logo=bun&logoColor=black)](https://bun.sh/)
+[![License: MIT](https://img.shields.io/badge/лицензия-MIT-c99c6a)](LICENSE)
+
+[English](README.md) | **Русский** | [Español](README.es.md)
+
+Демо-сайт каталога сервиса проката автомобилей **carent** в Сочи. 90 автомобилей в 9 категориях, суточные и месячные тарифы, процедурные 3D-модели в каждой карточке. Цены, контакты и условия вымышлены.
+
+Демо: **https://wnselin.github.io/carRent/**
+
+## Что внутри
+
+- Главная: эмблема бренда, преимущества сервиса, популярные модели, категории, условия аренды, контакты, FAQ.
+- Каталог: 90 позиций, фильтры по категории, коробке и цене, поиск и сортировка; фильтр категории живёт в URL.
+- Страница автомобиля: интерактивная 3D-модель (вращение перетаскиванием), тарифы сутки/месяц, характеристики, залог, похожие машины.
+- Собственная страница 404 с навигацией.
+- Кнопки WhatsApp и Telegram - заглушки: показывают уведомление о демо-версии.
+
+## 3D без загрузки ассетов
+
+Машины генерируются процедурно на Three.js по профилям кузовов (седан, хэтчбек, кроссовер, минивэн, спорт). Никаких GLB и текстур:
+
+- карточки каталога получают снимки из одного общего WebGL-контекста с кэшем по типу кузова и цвету;
+- на странице автомобиля работает живой viewer с инерцией и автоворотом, останавливается вне экрана и при `prefers-reduced-motion`;
+- Three.js вынесен в ленивый чанк: страницы без 3D его не скачивают.
+
+## SEO
+
+Уникальные title/description, canonical, Open Graph, JSON-LD (`AutoRental`, `ItemList`, `Product` с двумя `Offer`, `FAQPage`, `BreadcrumbList`), генерируемые `sitemap.xml` (92 URL) и `robots.txt`, семантическая вёрстка, `noindex` на 404.
+
+## Стек
+
+HTML, CSS, TypeScript, Three.js, Bun (сборка), GitHub Actions, GitHub Pages. Шрифт Golos Text (woff2-сабсеты, локально).
+
+## Разработка
+
+```bash
+bun install
+bun run typecheck   # строгая проверка типов
+bun run build       # статический сайт в dist/
+python3 -m http.server -d dist 8000
+```
+
+Скрипт сборки генерирует страницы из типизированных данных (`src/data/cars.ts`), собирает TS с code splitting, минифицирует CSS и создаёт SEO-файлы.
+
+## Структура
+
+```
+src/
+  data/cars.ts        90 позиций, категории, контакты
+  three/              процедурная геометрия, рендер превью, viewer
+  common.ts           меню, тост, ленивые 3D-превью
+  catalog.ts          фильтры, поиск, сортировка
+  car-page.ts         логика страницы автомобиля + JSON-LD
+  styles.css          дизайн-система
+scripts/build.ts      генератор статического сайта
+public/               логотип, фавикон, шрифты
+.github/workflows/    деплой на Pages
+```
+
+## Лицензия
+
+MIT. Логотип - часть демо, права на его использование не передаются.

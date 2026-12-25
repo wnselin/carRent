@@ -1,0 +1,7 @@
+tmp/
+AGENTS.md
+tech.txt
+node_modules/
+dist/
+*.log
+.DS_Store
