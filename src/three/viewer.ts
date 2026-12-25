@@ -1,8 +1,8 @@
 import type { Car } from "../data/cars";
-import { getCarScene, studioScene } from "./scene";
+import { createCarScene, studioScene } from "./scene";
 
 export async function mountViewer(host: HTMLElement, c: Car): Promise<void> {
-  const cs = await getCarScene();
+  const cs = await createCarScene(host.clientWidth || 640, host.clientHeight || 480);
   const { THREE, renderer } = cs;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   host.replaceChildren(renderer.domElement);

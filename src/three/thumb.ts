@@ -1,13 +1,15 @@
 import type { Car } from "../data/cars";
-import { getCarScene, studioScene } from "./scene";
+import { createCarScene, studioScene, type CarScene } from "./scene";
 
 const cache = new Map<string, string>();
+let csPromise: Promise<CarScene> | null = null;
 
 export async function renderCarThumb(c: Car): Promise<string> {
   const hit = cache.get(c.id);
   if (hit) return hit;
 
-  const cs = await getCarScene();
+  csPromise ??= createCarScene(560, 360);
+  const cs = await csPromise;
   const scene = studioScene(cs);
   const car = await cs.loadCar(c.asset);
   scene.add(car);

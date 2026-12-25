@@ -1,4 +1,7 @@
-// Shared GLB scene infrastructure: one renderer, draco loader, normalization.
+// GLB loading shared across contexts; each caller gets its OWN renderer.
+// A renderer must never be shared between the thumbnail snapshotter and the
+// live viewer: the viewer's animation loop overwrites the drawing buffer
+// between render() and toDataURL(), producing flipped/garbage snapshots.
 import type { Car } from "../data/cars";
 
 export interface CarScene {
@@ -8,57 +11,63 @@ export interface CarScene {
   loadCar: (asset: string) => Promise<import("three").Group>;
 }
 
-let scenePromise: Promise<CarScene> | null = null;
+type ThreeModule = typeof import("three");
 
-export function getCarScene(): Promise<CarScene> {
-  scenePromise ??= init();
-  return scenePromise;
+let shared: Promise<{
+  THREE: ThreeModule;
+  loadCar: (asset: string) => Promise<import("three").Group>;
+}> | null = null;
+
+function getShared() {
+  shared ??= (async () => {
+    const THREE = await import("three");
+    const [{ GLTFLoader }, { DRACOLoader }] = await Promise.all([
+      import("three/examples/jsm/loaders/GLTFLoader.js"),
+      import("three/examples/jsm/loaders/DRACOLoader.js"),
+    ]);
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath("draco/");
+    const loader = new GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
+
+    const cache = new Map<string, import("three").Group>();
+    async function loadCar(asset: string): Promise<import("three").Group> {
+      const hit = cache.get(asset);
+      if (hit) return hit;
+      const gltf = await loader.loadAsync(`models/${asset}.glb`);
+      const obj = gltf.scene;
+      // Normalize: center on origin, rest on ground, length ~4.8.
+      const box = new THREE.Box3().setFromObject(obj);
+      const size = box.getSize(new THREE.Vector3());
+      const scale = 4.8 / Math.max(size.x, size.z);
+      obj.scale.setScalar(scale);
+      const box2 = new THREE.Box3().setFromObject(obj);
+      const center = box2.getCenter(new THREE.Vector3());
+      obj.position.sub(center);
+      obj.position.y += (box2.max.y - box2.min.y) / 2;
+      const group = new THREE.Group();
+      group.add(obj);
+      cache.set(asset, group);
+      return group;
+    }
+    return { THREE, loadCar };
+  })();
+  return shared;
 }
 
-async function init(): Promise<CarScene> {
-  const THREE = await import("three");
-  const [{ GLTFLoader }, { DRACOLoader }, { RoomEnvironment }] = await Promise.all([
-    import("three/examples/jsm/loaders/GLTFLoader.js"),
-    import("three/examples/jsm/loaders/DRACOLoader.js"),
-    import("three/examples/jsm/environments/RoomEnvironment.js"),
-  ]);
+export async function createCarScene(width: number, height: number): Promise<CarScene> {
+  const { THREE, loadCar } = await getShared();
+  const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-  renderer.setSize(560, 360);
+  renderer.setSize(width, height);
   renderer.setPixelRatio(1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
-  const dracoLoader = new DRACOLoader();
-  dracoLoader.setDecoderPath("draco/");
-  const loader = new GLTFLoader();
-  loader.setDRACOLoader(dracoLoader);
-
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   pmrem.dispose();
-
-  const cache = new Map<string, import("three").Group>();
-
-  async function loadCar(asset: string): Promise<import("three").Group> {
-    const hit = cache.get(asset);
-    if (hit) return hit;
-    const gltf = await loader.loadAsync(`models/${asset}.glb`);
-    const obj = gltf.scene;
-    // Normalize: center on origin, rest on ground, length ~4.8.
-    const box = new THREE.Box3().setFromObject(obj);
-    const size = box.getSize(new THREE.Vector3());
-    const scale = 4.8 / Math.max(size.x, size.z);
-    obj.scale.setScalar(scale);
-    const box2 = new THREE.Box3().setFromObject(obj);
-    const center = box2.getCenter(new THREE.Vector3());
-    obj.position.sub(center);
-    obj.position.y += (box2.max.y - box2.min.y) / 2;
-    const group = new THREE.Group();
-    group.add(obj);
-    cache.set(asset, group);
-    return group;
-  }
 
   return { THREE, renderer, envTexture, loadCar };
 }
